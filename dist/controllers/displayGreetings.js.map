@@ -1,0 +1,1 @@
+{"version":3,"file":"displayGreetings.js","sourceRoot":"","sources":["../../src/controllers/displayGreetings.ts"],"names":[],"mappings":"AAAA,4BAA4B;AAC5B,MAAM,UAAU,YAAY,CAAC,OAAY;IAErC,qDAAqD;IACrD,MAAM,KAAK,GAAG,QAAQ,CAAC,cAAc,CAAC,OAAO,CAAyB,CAAA;IAEtE,wCAAwC;IACxC,IAAI,OAAO,EAAE,CAAC;QAEV,oDAAoD;QACpD,KAAK,CAAC,SAAS;YACX;mBACO,OAAO,CAAC,QAAQ;SAC1B,CAAA;IACL,CAAC;AACL,CAAC"}

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products | Galaxtore</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(127, 255, 212, 0.08), transparent 40%),
+        radial-gradient(circle at 80% 10%, rgba(127, 255, 212, 0.06), transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(127, 255, 212, 0.05), transparent 40%),
+        rgb(12, 10, 10);
+      color: aquamarine;
+      font-family: Segoe UI;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(white 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      height: 100vh;
+      width: 240px;
+      position: fixed;
+      left: 0;
+      top: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(12px);
+      padding-top: 35px;
+      border-right: 1px solid rgba(127, 255, 212, 0.2);
+      box-shadow: 0 0 20px rgba(127, 255, 212, 0.2);
+      z-index: 100;
+    }
+
+    .sidebar h3 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px aquamarine, 0 0 20px rgba(127, 255, 212, 0.4);
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 14px 28px;
+      text-decoration: none;
+      color: aquamarine;
+      font-weight: 500;
+      border-left: 3px solid transparent;
+      transition: .3s;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: rgba(127, 255, 212, 0.1);
+      border-left: 3px solid aquamarine;
+      box-shadow: inset 0 0 10px rgba(127, 255, 212, 0.25);
+    }
+
+    /* Sidebar Button */
+    .sidebtn {
+      display: block;
+      padding: 14px 28px;
+      color: aquamarine;
+      background-color: transparent;
+      font-weight: 500;
+      border-left: 3px solid transparent;
+      transition: .3s;
+      border: transparent;
+    }
+
+    .sidebtn:hover {
+      display: block;
+      background: rgba(127, 255, 212, 0.1);
+      border-left: 3px solid aquamarine;
+
+      box-shadow:
+        inset 0 0 10px rgba(127, 255, 212, 0.25);
+    }
+
+    /* MAIN */
+    .main {
+      margin-left: 240px;
+      padding: 40px;
+      position: relative;
+    }
+
+    /* PAGE HEADER */
+    .page-header {
+      margin-bottom: 35px;
+      padding: 25px 30px;
+      background: rgba(0, 0, 0, 0.55);
+      border-radius: 18px;
+      border: 1px solid rgba(127, 255, 212, 0.15);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 15px rgba(127, 255, 212, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .page-header h2 {
+      font-weight: 700;
+      margin: 0;
+      text-shadow: 0 0 12px rgba(127, 255, 212, 0.6);
+    }
+
+    .page-header p {
+      color: rgba(255, 255, 255, 0.7);
+      margin: 0;
+      font-size: 14px;
+    }
+
+    /* TABS */
+    .filter-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(127, 255, 212, 0.2);
+      color: rgba(127, 255, 212, 0.7);
+      border-radius: 30px;
+      padding: 8px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .3s;
+      letter-spacing: 0.5px;
+    }
+
+    .tab-btn:hover {
+      border-color: aquamarine;
+      color: aquamarine;
+      box-shadow: 0 0 10px rgba(127, 255, 212, 0.3);
+    }
+
+    .tab-btn.active {
+      background: aquamarine;
+      color: black;
+      border-color: aquamarine;
+      box-shadow: 0 0 15px rgba(127, 255, 212, 0.5);
+    }
+
+    /* PRODUCT CARD */
+    .product-card {
+      background: rgba(0, 0, 0, 0.65);
+      color: aquamarine;
+      border-radius: 18px;
+      padding: 22px;
+      border: 1px solid rgba(127, 255, 212, 0.15);
+      backdrop-filter: blur(10px);
+      transition: .35s;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 0 25px aquamarine, 0 0 60px rgba(127, 255, 212, 0.35);
+      border: 1px solid rgba(127, 255, 212, 0.35);
+    }
+
+    .product-img {
+      height: 170px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      transition: .35s;
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.05);
+    }
+
+    .product-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .category-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(127, 255, 212, 0.4);
+      color: aquamarine;
+      background: rgba(127, 255, 212, 0.08);
+      margin-bottom: 10px;
+    }
+
+    .product-name {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .product-brand {
+      font-size: 13px;
+      color: rgba(127, 255, 212, 0.6);
+      margin-bottom: 6px;
+    }
+
+    .product-desc {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.6);
+      flex: 1;
+      margin-bottom: 14px;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .product-price {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    /* ADD TO CART BUTTON */
+    .btn-cart {
+      background: transparent;
+      color: aquamarine;
+      border: 1px solid rgba(127, 255, 212, 0.5);
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .btn-cart:hover {
+      background: aquamarine;
+      color: black;
+      box-shadow: 0 0 12px rgba(127, 255, 212, 0.5);
+    }
+
+    /* EMPTY STATE */
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      color: rgba(127, 255, 212, 0.4);
+    }
+
+    .empty-state .empty-icon {
+      font-size: 52px;
+      margin-bottom: 16px;
+    }
+
+    .empty-state p {
+      font-size: 15px;
+    }
+
+    /* CART TOAST */
+    .cart-toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: rgba(0, 0, 0, 0.85);
+      border: 1px solid aquamarine;
+      border-radius: 14px;
+      padding: 14px 22px;
+      color: aquamarine;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 0 20px rgba(127, 255, 212, 0.4);
+      z-index: 9999;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: .4s ease;
+      pointer-events: none;
+    }
+
+    .cart-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* GREET */
+    #greet {
+      color: aquamarine;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h3>Galaxtore</h3>
+    <div id="bartags"></div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- HEADER -->
+    <div class="page-header">
+      <div>
+        <h2>Products</h2>
+        <p>Browse and shop the full Galaxtore catalog.</p>
+      </div>
+      <p id="greet"></p>
+    </div>
+
+    <!-- FILTER TABS -->
+    <div class="filter-tabs" id="filterTabs">
+      <!-- <select name="" id="filteroptions" class="tab-btn">
+      <option value="all" class="tab-btn">All</option>
+      <option value="gadgets" class="tab-btn">Gadgets</option>
+      <option value="clothing" class="tab-btn">Clothing</option>
+    </select> -->
+
+      <button class="tab-btn active" data-category="all" value="all">All</button>
+      <button class="tab-btn" data-category="gadgets" value="gadgets">Gadgets</button>
+      <button class="tab-btn" data-category="clothing" value="clothing">Clothing</button>
+    </div>
+
+    <!-- PRODUCTS GRID -->
+    <div class="row g-4" id="productdiv"></div>
+
+  </div>
+
+  <!-- CART TOAST -->
+  <div class="cart-toast" id="cartToast">✓ Added to Cart</div>
+
+  <script type="module" src="../dist/controllers/products.js"></script>
+  <script type="module" src="../dist/controllers/logout.js"></script>
+
+</body>
+
+</html>

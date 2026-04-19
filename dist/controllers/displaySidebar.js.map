@@ -1,0 +1,1 @@
+{"version":3,"file":"displaySidebar.js","sourceRoot":"","sources":["../../src/controllers/displaySidebar.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,SAAS,EAAE,MAAM,wCAAwC,CAAA;AAElE,kCAAkC;AAClC,MAAM,UAAU,UAAU,CAAC,OAAY;IAErC,wCAAwC;IACxC,MAAM,MAAM,GAAG,QAAQ,CAAC,cAAc,CAAC,SAAS,CAAmB,CAAC;IAEpE,yEAAyE;IACzE,SAAS,CAAC,OAAO,EAAE,MAAM,CAAC,CAAC;AAC7B,CAAC"}

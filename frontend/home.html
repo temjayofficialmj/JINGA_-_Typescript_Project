@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxtore Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background:
+                radial-gradient(circle at 20% 20%, rgba(127, 255, 212, 0.08), transparent 40%),
+                radial-gradient(circle at 80% 10%, rgba(127, 255, 212, 0.06), transparent 40%),
+                radial-gradient(circle at 50% 80%, rgba(127, 255, 212, 0.05), transparent 40%),
+                rgb(12, 10, 10);
+
+            color: aquamarine;
+            font-family: Segoe UI;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(white 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+
+        /* SIDEBAR */
+
+        .sidebar {
+            height: 100vh;
+            width: 240px;
+            position: fixed;
+            left: 0;
+            top: 0;
+
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(12px);
+
+            padding-top: 35px;
+
+            border-right: 1px solid rgba(127, 255, 212, 0.2);
+
+            box-shadow:
+                0 0 20px rgba(127, 255, 212, 0.2);
+        }
+
+        .sidebar h3 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 700;
+            letter-spacing: 2px;
+
+            text-shadow:
+                0 0 10px aquamarine,
+                0 0 20px rgba(127, 255, 212, 0.4);
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 14px 28px;
+            text-decoration: none;
+            color: aquamarine;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+            transition: .3s;
+        }
+
+        .sidebar a:hover {
+            background: rgba(127, 255, 212, 0.1);
+            border-left: 3px solid aquamarine;
+
+            box-shadow:
+                inset 0 0 10px rgba(127, 255, 212, 0.25);
+        }
+
+        /* Sidebar Button */
+        .sidebtn {
+            display: block;
+            padding: 14px 28px;
+            color: aquamarine;
+            background-color: transparent;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+            transition: .3s;
+            border: transparent;
+        }
+
+        .sidebtn:hover {
+            display: block;
+            background: rgba(127, 255, 212, 0.1);
+            border-left: 3px solid aquamarine;
+
+            box-shadow:
+                inset 0 0 10px rgba(127, 255, 212, 0.25);
+        }
+
+
+        /* MAIN AREA */
+
+        .main {
+            margin-left: 240px;
+            padding: 40px;
+            position: relative;
+        }
+
+        /* PRODUCT CARD */
+
+        .product-card {
+            background: rgba(0, 0, 0, 0.65);
+            color: aquamarine;
+
+            border-radius: 18px;
+            padding: 22px;
+
+            border: 1px solid rgba(127, 255, 212, 0.15);
+
+            backdrop-filter: blur(10px);
+
+            transition: .35s;
+        }
+
+        .product-card:hover {
+
+            transform: translateY(-8px) scale(1.02);
+
+            box-shadow:
+                0 0 25px aquamarine,
+                0 0 60px rgba(127, 255, 212, 0.35);
+
+            border: 1px solid rgba(127, 255, 212, 0.35);
+        }
+
+        /* IMAGE */
+
+        .product-img {
+            height: 170px;
+            width: 100%;
+            object-fit: cover;
+
+            border-radius: 12px;
+
+            transition: .35s;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        /* BUTTON */
+
+        .btn-buy {
+            background: rgb(27, 22, 22);
+            color: aquamarine;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .btn-buy:hover {
+            background: black;
+            color: white;
+        }
+
+        /* HEADER AREA */
+
+        .dashboard-header {
+            margin-bottom: 40px;
+            padding: 25px;
+
+            background: rgba(0, 0, 0, 0.55);
+            border-radius: 18px;
+
+            border: 1px solid rgba(127, 255, 212, 0.15);
+
+            backdrop-filter: blur(8px);
+
+            box-shadow:
+                0 0 15px rgba(127, 255, 212, 0.2);
+        }
+
+        .dashboard-header h2 {
+            font-weight: 700;
+            text-shadow:
+                0 0 12px rgba(127, 255, 212, 0.6);
+        }
+
+        .dashboard-header p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .main::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: -200px;
+            right: -200px;
+
+            width: 400px;
+            height: 400px;
+
+            background: radial-gradient(circle, rgba(127, 255, 212, 0.15), transparent 70%);
+
+            filter: blur(80px);
+
+            z-index: -1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h3>Galaxtore</h3>
+
+        <div id="bartags">
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main">
+
+        <div class="dashboard-header row justify-content-between">
+            <div class="col-10">
+                <h2>Welcome to Galaxtore</h2>
+                <p>Discover premium products curated just for you.</p>
+            </div>
+            <div class="col">
+                <p id="greet" style="color:aquamarine;" class="pt-4"></p>
+            </div>
+        </div>
+
+
+        <div class="row g-4" id="productdiv">
+
+            <!-- PRODUCT CARD EXAMPLE -->
+
+        </div>
+
+    </div>
+
+    <script type="module" src="../dist/home.js"></script>
+    <script type="module" src="../dist/controllers/logout.js"></script>
+
+</body>
+
+</html>
